@@ -4,21 +4,43 @@ Native macOS menu bar resolution switching without opening System Settings.
 
 ![ResoSwitch icon](assets/ResoSwitch-icon-source.png)
 
-ResoSwitch is a lightweight AppKit menu bar app for quickly switching display resolutions, pinning favorite modes per display, and keeping common resolution changes close at hand.
+ResoSwitch is a lightweight AppKit menu bar app for quickly changing your MacBook or external monitor resolution from the top-right macOS menu bar. It exposes the same kind of display resolution choices you normally dig for in System Settings, but keeps them one click away.
+
+If you regularly switch between scaled display modes, HiDPI resolutions, presentation setups, external monitors, or compact laptop layouts, ResoSwitch is built for that exact workflow.
+
+[Download the latest release](https://github.com/mikerte/resoswitch/releases/latest) · [Report a bug](https://github.com/mikerte/resoswitch/issues/new?template=bug_report.md) · [Request a feature](https://github.com/mikerte/resoswitch/issues/new?template=feature_request.md)
 
 ## Features
 
-- Native macOS menu bar app
-- Built-in and external display support
-- Per-display favorite resolutions
-- `Cmd+1` through `Cmd+9` shortcuts for favorites
-- 15-second keep/revert prompt for unusual display modes
-- Start at Login using macOS ServiceManagement
-- PKG installer, DMG distribution, and uninstaller
+- Switch macOS display resolutions from the menu bar
+- See available scaled, HiDPI, and external display modes
+- Pin favorite resolutions per display
+- Use `Cmd+1` through `Cmd+9` shortcuts for favorites
+- Manage favorites from a visible Options menu
+- Start automatically at login with macOS ServiceManagement
+- Use a 15-second keep/revert prompt for unusual display modes
+- Install with a `.pkg` or `.dmg`
+- Remove cleanly with the bundled uninstaller
+
+## Why ResoSwitch?
+
+macOS display settings are powerful, but switching resolution often means opening System Settings, navigating to Displays, showing all resolutions, and picking the right scaled mode. ResoSwitch moves that workflow into a native menu bar utility.
+
+Common uses:
+
+- Quickly switch MacBook resolution for more screen space
+- Move between comfortable reading and dense productivity layouts
+- Change resolution before screen sharing or recording
+- Keep separate favorites for built-in and external monitors
+- Avoid hunting through System Settings every time you connect a display
+
+## Keywords
+
+macOS resolution switcher, MacBook resolution changer, menu bar display utility, HiDPI resolution switcher, external monitor resolution tool, macOS display mode switcher, AppKit menu bar app, CoreGraphics display resolution utility.
 
 ## Download
 
-Download the latest `.pkg` or `.dmg` from [GitHub Releases](https://github.com/mikerte/resoswitch/releases).
+Download the latest `.pkg` or `.dmg` from [GitHub Releases](https://github.com/mikerte/resoswitch/releases/latest).
 
 The installer places files here:
 
@@ -45,6 +67,13 @@ Click the ResoSwitch monitor icon in the menu bar.
 - Hold Option in the menu to reveal Add Favorite or Remove Favorite alternate items.
 - Use `Options` -> `Manage Favorites` for a visible favorite editor.
 - Use `Options` -> `Start at Login` to launch automatically after reboot/login.
+
+## Compatibility
+
+- macOS 13 Ventura or newer
+- Built-in MacBook displays
+- External displays supported by macOS/CoreGraphics
+- Apple Silicon and Intel Macs supported when built with the active local toolchain
 
 ## Uninstall
 
