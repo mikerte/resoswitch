@@ -1,0 +1,31 @@
+#!/bin/sh
+set -u
+
+APP_PATH="/Applications/ResoSwitch/ResoSwitch.app"
+OLD_NEW_FLAT_APP_PATH="/Applications/ResoSwitch.app"
+OLD_NEW_FLAT_UNINSTALLER_PATH="/Applications/ResoSwitch Uninstaller.command"
+OLD_APP_PATH="/Applications/MacResoHelper.app"
+OLD_UNINSTALLER_PATH="/Applications/MacResoHelper Uninstaller.command"
+
+osascript -e 'tell application "MacResoHelper" to quit' >/dev/null 2>&1 || true
+pkill -x "MacResoHelper" >/dev/null 2>&1 || true
+pkill -x "ResoSwitch" >/dev/null 2>&1 || true
+if [ -x "$OLD_APP_PATH/Contents/MacOS/MacResoHelper" ]; then
+  "$OLD_APP_PATH/Contents/MacOS/MacResoHelper" --unregister-login-item >/dev/null 2>&1 || true
+fi
+rm -rf "$OLD_APP_PATH" "$OLD_UNINSTALLER_PATH" "$OLD_NEW_FLAT_APP_PATH" "$OLD_NEW_FLAT_UNINSTALLER_PATH" >/dev/null 2>&1 || true
+pkgutil --forget local.macresohelper >/dev/null 2>&1 || true
+
+if [ -d "$APP_PATH" ]; then
+  CONSOLE_USER="$(stat -f '%Su' /dev/console 2>/dev/null || true)"
+  if [ -n "$CONSOLE_USER" ] && [ "$CONSOLE_USER" != "root" ]; then
+    CONSOLE_UID="$(id -u "$CONSOLE_USER" 2>/dev/null || true)"
+    if [ -n "$CONSOLE_UID" ]; then
+      launchctl asuser "$CONSOLE_UID" open "$APP_PATH" >/dev/null 2>&1 || true
+    fi
+  else
+    open "$APP_PATH" >/dev/null 2>&1 || true
+  fi
+fi
+
+exit 0

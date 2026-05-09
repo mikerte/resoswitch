@@ -1,0 +1,6 @@
+.DS_Store
+*.xcuserstate
+
+build/
+dist/
+vendor/Sparkle.framework/

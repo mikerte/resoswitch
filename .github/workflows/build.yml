@@ -1,0 +1,29 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Build app
+        run: |
+          make clean
+          make app
+
+      - name: Verify app metadata and signature
+        run: |
+          plutil -lint build/ResoSwitch.app/Contents/Info.plist
+          codesign --verify --deep --strict --verbose=2 build/ResoSwitch.app
+
+      - name: Check scripts
+        run: |
+          sh -n scripts/*.sh scripts/pkg-scripts/postinstall

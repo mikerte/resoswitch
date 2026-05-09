@@ -1,0 +1,59 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Read version
+        id: version
+        run: |
+          VERSION="$(cat VERSION)"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Build release artifacts
+        run: |
+          make clean
+          make release
+
+      - name: Verify release artifacts
+        run: |
+          test -f "dist/ResoSwitch-${{ steps.version.outputs.version }}.pkg"
+          test -f "dist/ResoSwitch-${{ steps.version.outputs.version }}.dmg"
+          test -f "dist/appcast.xml"
+          plutil -lint build/ResoSwitch.app/Contents/Info.plist
+          codesign --verify --deep --strict --verbose=2 build/ResoSwitch.app
+          pkgutil --payload-files "dist/ResoSwitch-${{ steps.version.outputs.version }}.pkg" | grep "Applications/ResoSwitch/ResoSwitch.app"
+
+      - name: Create draft GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          name: "ResoSwitch ${{ steps.version.outputs.version }}"
+          body: |
+            ## ResoSwitch ${{ steps.version.outputs.version }}
+
+            Native macOS menu bar resolution switching.
+
+            Highlights:
+            - Per-display favorites
+            - Start at Login
+            - Safer rollback for unusual modes
+            - PKG installer and DMG distribution
+
+            Note: this build is unsigned and not notarized. macOS may require right-click -> Open.
+          files: |
+            dist/ResoSwitch-${{ steps.version.outputs.version }}.pkg
+            dist/ResoSwitch-${{ steps.version.outputs.version }}.dmg
+            dist/appcast.xml
