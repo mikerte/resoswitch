@@ -55,6 +55,13 @@ Public builds are not Developer ID signed or notarized yet.
 
 macOS may show a warning when opening the installer or app. If needed, right-click the downloaded file and choose `Open`.
 
+If macOS still blocks the downloaded package with a message like `"ResoSwitch-0.3.2.pkg" Not Opened`, remove the quarantine attribute and open it again:
+
+```sh
+xattr -dr com.apple.quarantine ~/Downloads/ResoSwitch-0.3.2.pkg
+open ~/Downloads/ResoSwitch-0.3.2.pkg
+```
+
 Developer ID signing and notarization are planned for a future release.
 
 ## Usage
